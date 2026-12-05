@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tee &amp; Tally – Golf Card Game Scorecard</title>
+<meta name="description" content="Tee &amp; Tally is a free scorecard and rules guide for the Golf card game. Add any number of players, enter each hole's score, and get automatic running totals thru holes 3, 6, 9, 12, 15 and 18. Lowest score wins, with a shareable podium at the end.">
+<meta name="keywords" content="tee and tally, golf card game, golf card game rules, 9 card golf rules, golf card game scorecard, golf score sheet, card golf, 9 card golf, 6 card golf, score keeper">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://tee-and-tally.netlify.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4a32'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23f6f1e3'%3ET%26amp;T%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0f4a32">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tee-and-tally.netlify.app/">
+<meta property="og:image" content="https://tee-and-tally.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tee and Tally, the Golf card game scorecard, in ivory script on club green">
+<meta property="og:title" content="Tee &amp; Tally – Golf Card Game Scorecard">
+<meta property="og:description" content="Keep score for the Golf card game: add players, enter each hole, and see running totals every 3 holes. No paper, no math.">
+<meta property="og:site_name" content="Tee &amp; Tally">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tee-and-tally.netlify.app/og-image.png">
+<meta name="twitter:title" content="Tee &amp; Tally – Golf Card Game Scorecard">
+<meta name="twitter:description" content="Add players, enter each hole, and see running totals every 3 holes. Lowest score wins.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tee & Tally","url":"https://tee-and-tally.netlify.app/","image":"https://tee-and-tally.netlify.app/og-image.png","alternateName":"Golf Card Game Scorecard","description":"Free scorecard for the Golf card game with any number of players and automatic running totals thru holes 3, 6, 9, 12, 15 and 18.","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"accessibilityFeature":["highContrastDisplay","displayTransformability","readingOrder","structuralNavigation","tableOfContents"],"accessibilityControl":["fullKeyboardControl","fullTouchControl"],"accessMode":["textual","visual"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Yellowtail&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: Tee & Tally — clubhouse-classic, friendly, fast at the table
+   IDEA: a golf-club scorecard with a sporting script wordmark, players marked by card suits
+   PICTURE: the live score grid; at the end, a medal podium made to share
+   COLOUR and TYPE: solid club green, ivory script (Yellowtail), card red for leaders, gold/silver/bronze medals; DM Serif Display + Inter
+   LAYOUT: green header with wordmark and standings, add-player bar, grid, actions; podium sheet over everything */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1411);--ink:light-dark(#15191a,#edf2ef);--mute:light-dark(#5c6863,#9eaca5);--felt:light-dark(#0f4a32,#0c3a28);--ivory:#f6f1e3;--gold:#e2bf5a;--red:light-dark(#c8102e,#ff6176);--line:light-dark(#e2e6e4,#24322b);--soft:light-dark(#f3f6f4,#15201b);--card:light-dark(#ffffff,#18231e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+[v-cloak]{display:none}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
+::placeholder{color:var(--mute);opacity:1}
+.red{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#scorecard">Skip to scorecard</a>
+
+<style>
+.top{background:var(--felt);color:var(--ivory);padding:12px max(5vw,16px) 14px}
+.top :focus-visible{outline-color:var(--ivory)}
+.top .in{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;align-items:center}
+.brandbox{display:flex;align-items:center;gap:2px 20px;flex-wrap:wrap}
+.mark{display:inline-block}
+#menu-slot{grid-column:2;grid-row:1}
+#standings-slot{grid-column:1/-1}
+.menubtn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid rgba(246,241,227,.6);background:none;color:var(--ivory);font-weight:600}
+.menubtn:hover{background:rgba(246,241,227,.1)}
+.menubtn svg{width:22px;height:22px}
+@media (min-width:900px){.top{padding-inline:max(2.5vw,12px)}}
+.wm{font:400 clamp(40px,5.5vw,54px)/1 Yellowtail,"Brush Script MT",cursive;margin:0;color:var(--ivory);letter-spacing:.01em;transform:rotate(-3deg);transform-origin:left;display:inline-block;padding:0 .12em}
+.swash{display:block;width:clamp(140px,17vw,190px);height:10px;margin:0 0 0 6px}
+.sub{color:rgba(246,241,227,.88);font-size:15px}
+</style>
+<header class="top" id="top">
+  <div class="in">
+    <div class="brandbox">
+      <div class="mark">
+      <h1 class="wm">Tee &amp; Tally<span class="sr">: Golf card game scorecard</span></h1>
+      <svg class="swash" viewBox="0 0 230 12" aria-hidden="true"><path d="M2 9 C60 2 150 1 228 6" fill="none" stroke="#f6f1e3" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <p class="sub" style="margin:0">Golf card game scorecard · lowest score wins</p>
+      <noscript><p class="sub">This scorecard needs JavaScript turned on to add players and total scores.</p></noscript>
+    </div>
+    <div id="standings-slot"></div>
+    <div id="menu-slot"></div>
+  </div>
+</header>
+
+<style>
+.wrapall{max-width:1400px;margin:0 auto;padding:14px max(2.5vw,12px) 40px}
+.srow{display:flex;align-items:center;gap:10px 16px;padding-top:12px;flex-wrap:wrap}
+.stand{display:flex;gap:8px;list-style:none;margin:0;padding:3px;overflow-x:auto;flex:1 1 320px;scrollbar-width:none}
+.stand::-webkit-scrollbar{display:none}
+@media (min-width:700px){.stand{flex-wrap:wrap;overflow:visible}}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 12px 0 6px;border-radius:999px;background:#fbf8ee;color:#15191a;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.pill .pr{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0f4a32;color:#f6f1e3;font:400 17px/1 "DM Serif Display",serif}
+.pill.lead{box-shadow:0 0 0 3px var(--gold),0 2px 6px rgba(0,0,0,.2)}
+.pill.lead .pr{background:var(--gold);color:#0f2e20}
+.pill .ps{font-size:14px}.pill .ps.r{color:#c8102e}
+.pill .pnm{font-weight:600;font-size:15px;max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill .pt{font:400 21px/1 "DM Serif Display",serif}
+.pc{flex:none;scroll-snap-align:start;width:118px;background:#fbf8ee;color:#15191a;border-radius:10px;padding:8px 10px 10px;box-shadow:0 1px 0 rgba(0,0,0,.2),0 6px 16px rgba(0,0,0,.22);position:relative}
+.pc .rk{font:400 22px/1 "DM Serif Display",serif}
+.pc .st{position:absolute;top:8px;right:10px;font-size:16px}
+.pc .nm{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:6px}
+.pc .tt{font:400 30px/1.05 "DM Serif Display",serif}
+.pc.lead{outline:3px solid var(--gold);outline-offset:-3px}
+.pc .r{color:#c8102e}
+.thru{font-size:14px;color:rgba(246,241,227,.88);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.podbtn{height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--gold);color:#0f2e20;font-weight:700;animation:glow 1.6s ease-in-out 2}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(226,191,90,.3)}}
+.empty-st{color:rgba(246,241,227,.88);font-size:14px;padding-top:10px;margin:0}
+.add{display:flex;gap:8px;margin-bottom:14px}
+.add input{flex:1;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card);font-size:16px}
+.btn{height:46px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;white-space:nowrap}
+.btn.pri{background:var(--felt);border-color:var(--felt);color:var(--ivory)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.note{font-size:13px;color:var(--mute);margin:-4px 0 12px}
+</style>
+
+<main class="wrapall" id="main">
+<div id="app" v-cloak>
+  <teleport to="#standings-slot"><standings :g="g" @podium="podium = true"></standings></teleport>
+  <teleport to="body"><podium v-if="podium" :g="g" @close="podium = false"></podium></teleport>
+
+  <teleport to="#menu-slot">
+    <button type="button" class="menubtn" ref="menuBtn" @click="openMenu(false)" aria-haspopup="dialog" :aria-expanded="String(menu)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Menu
+    </button>
+  </teleport>
+
+  <teleport to="body">
+    <drawer v-if="menu" @close="menu = false" :focus-sel="menuFocusAdd ? '#newp' : '#dw-h'" labelledby="dw-h">
+      <div class="dw-head">
+        <h2 id="dw-h" tabindex="-1">Game menu</h2>
+        <button type="button" class="dw-x" data-close aria-label="Close menu">×</button>
+      </div>
+
+      <section class="dw-sec" aria-labelledby="dw-p">
+        <h3 id="dw-p">Players</h3>
+        <label for="newp" class="lbl">Add a player</label>
+        <form class="add" @submit.prevent="addPlayer">
+          <input id="newp" v-model="newName" @input="addErr = ''" placeholder="e.g. Jordan" maxlength="20" autocomplete="off" enterkeyhint="done" :aria-invalid="String(!!addErr)" aria-describedby="add-err">
+          <button class="btn pri" type="submit">Add</button>
+        </form>
+        <p id="add-err" class="err" role="alert">{{ addErr }}</p>
+        <ul class="plist" v-if="g.players.length" aria-label="Current players">
+          <li v-for="(p, i) in g.players" :key="p.id">
+            <span :class="{red: SUITS[i % 4][1]}" aria-hidden="true">{{ SUITS[i % 4][0] }}</span>
+            <span class="pn">{{ p.name || 'Player ' + (i + 1) }}</span>
+            <button type="button" class="x" @click="removePlayer(p)" :aria-label="'Remove ' + (p.name || 'player ' + (i + 1))">×</button>
+          </li>
+        </ul>
+        <p class="hint" v-else>No players yet.</p>
+        <p class="hint">Tip: tap a player's name on the scorecard to rename them.</p>
+      </section>
+
+      <section class="dw-sec" aria-labelledby="dw-s">
+        <h3 id="dw-s">Game settings</h3>
+        <p class="lbl" id="lay-l">Layout</p>
+        <div class="seg" role="group" aria-labelledby="lay-l">
+          <button type="button" :class="{on:wide}" :aria-pressed="String(wide)" @click="g.layout='across'">Holes across</button>
+          <button type="button" :class="{on:!wide}" :aria-pressed="String(!wide)" @click="g.layout='down'">Holes down</button>
+        </div>
+        <p class="lbl" id="hol-l">Holes</p>
+        <div class="seg" role="group" aria-labelledby="hol-l">
+          <button type="button" :class="{on:g.holes===9}" :aria-pressed="String(g.holes===9)" @click="setHoles(9)">9 holes</button>
+          <button type="button" :class="{on:g.holes===18}" :aria-pressed="String(g.holes===18)" @click="setHoles(18)">18 holes</button>
+        </div>
+      </section>
+
+      <section class="dw-sec" aria-labelledby="dw-g">
+        <h3 id="dw-g">This game</h3>
+        <div class="dw-acts">
+          <button type="button" class="btn gold" @click="finish" :disabled="!anyScores">Finish game · podium</button>
+          <button type="button" class="btn" @click="copy">Copy results</button>
+          <button type="button" class="btn" @click="newGame">New game, same players</button>
+          <button type="button" class="btn danger" @click="clearAll">Clear everything</button>
+        </div>
+      </section>
+    </drawer>
+  </teleport>
+
+  <teleport to="body">
+    <drawer v-if="ren" center focus-sel="#rn-in" labelledby="rn-h" @close="ren = null">
+      <form class="rn" @submit.prevent="saveRename">
+        <h2 id="rn-h">Rename player</h2>
+        <label for="rn-in" class="lbl">Name</label>
+        <input id="rn-in" v-model="renVal" @input="renErr = ''" maxlength="20" autocomplete="off" enterkeyhint="done" :aria-invalid="String(!!renErr)" aria-describedby="rn-err">
+        <p id="rn-err" class="err" role="alert">{{ renErr }}</p>
+        <div class="rn-acts">
+          <button type="button" class="btn" data-close>Cancel</button>
+          <button type="submit" class="btn pri">Save</button>
+        </div>
+      </form>
+    </drawer>
+  </teleport>
+
+  <p class="note" v-if="g.sample">Sample game shown. Open <b>Menu</b> to add your players or start a new game.</p>
+
+  <h2 class="sr" id="scorecard" tabindex="-1">Scorecard</h2>
+  <p class="sr">Enter each player's score for each hole. Press Enter to move to the next player on the same hole. Totals appear after every third hole. Lowest total leads.</p>
+  <score-grid :g="g" :wide="wide" @remove="removePlayer" @add="openMenu(true)" @rename="startRename"></score-grid>
+
+
+  <a class="hp" href="#play-h">How to play Golf <span aria-hidden="true">↓</span></a>
+
+  <div class="sr" aria-live="polite" aria-atomic="true">{{ said }}</div>
+  <div role="status" aria-live="polite" @mouseenter="hold" @mouseleave="resume" @focusin="hold" @focusout="resume">
+    <div class="toast" v-if="toast">
+      <span>{{ toast.msg }}</span>
+      <button type="button" v-if="toast.undo" @click="undo">Undo</button>
+      <button type="button" class="tx" @click="toast=null" aria-label="Dismiss message">×</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.md-bg{position:fixed;inset:0;z-index:26;background:rgba(6,18,12,.55);display:grid;place-items:center;padding:16px;animation:fade .15s ease-out}
+.md{width:min(400px,100%);background:var(--bg);color:var(--ink);border-radius:18px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:popin .2s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes popin{from{transform:scale(.94);opacity:0}}
+.rn h2{font:400 26px/1.15 "DM Serif Display",Georgia,serif;margin:0 0 14px}
+.rn input{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:var(--card);font-size:17px}
+.rn-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.err{color:var(--red);font-size:14px;margin:2px 0 8px}
+.err:empty{display:none}
+.dw-bg{position:fixed;inset:0;z-index:25;background:rgba(6,18,12,.5);animation:fade .2s ease-out}
+.dw{position:absolute;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;padding:0 0 max(24px,env(safe-area-inset-bottom));box-shadow:-12px 0 32px rgba(0,0,0,.25);animation:slide .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(100%)}}
+@keyframes fade{from{opacity:0}}
+.dw-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;background:var(--felt);color:var(--ivory);padding:max(14px,env(safe-area-inset-top)) 12px 14px 20px}
+.dw-head h2{font:400 34px/1 Yellowtail,cursive;margin:0;transform:rotate(-3deg)}
+.dw-head :focus-visible{outline-color:var(--ivory)}
+.dw-x{width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,241,227,.45);background:none;color:var(--ivory);font-size:24px;line-height:1}
+.dw-sec{padding:18px 20px 6px;border-bottom:1px solid var(--line)}
+.dw-sec:last-child{border-bottom:0}
+.dw-sec h3{font:400 22px/1.2 "DM Serif Display",Georgia,serif;margin:0 0 12px}
+.dw-sec .lbl{margin:14px 0 6px}
+.dw-sec .lbl:first-of-type{margin-top:0}
+.dw .add{margin-bottom:10px}
+.dw .seg{display:flex;width:100%}
+.dw .seg button{flex:1}
+.plist{list-style:none;margin:4px 0 8px;padding:0}
+.plist li{display:flex;align-items:center;gap:10px;padding:4px 0 4px 4px;border-bottom:1px solid var(--line)}
+.plist li:last-child{border-bottom:0}
+.plist .pn{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plist .x{width:44px;height:44px}
+.hint{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.dw-acts{display:grid;gap:8px;padding-bottom:12px}
+.dw-acts .btn{width:100%;text-align:left;padding:0 16px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#0f2e20}
+.btn.danger{color:var(--red)}
+.about{color:var(--ink)}
+.play{margin:40px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+.play h2{font-size:clamp(26px,3vw,32px)}
+.play .lead{max-width:70ch;font-size:17px}
+.pcols{display:grid;gap:0 56px}
+.pcols>div{max-width:68ch}
+@media (min-width:900px){.pcols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.about ol{padding-left:22px;margin:0}
+.rk-tag{display:inline-block;font-size:13px;font-weight:600;color:var(--felt);background:light-dark(#e3efe8,#163024);border-radius:999px;padding:2px 10px;margin:0 0 10px}
+:root[data-theme=dark] .rk-tag{color:#8fdcb3}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rk-tag{color:#8fdcb3}}
+/* mini playing cards */
+.mc{position:relative;display:inline-grid;place-items:center;width:46px;height:64px;border-radius:7px;background:#fbf8ee;color:#15191a;border:1px solid rgba(0,0,0,.18);box-shadow:0 2px 5px rgba(0,0,0,.16);font:400 17px/1 "DM Serif Display",Georgia,serif;flex:none}
+.mc i{font-style:normal;font-size:20px;font-family:Inter,sans-serif}
+.mc b{position:absolute;top:4px;left:5px;font-weight:400;font-size:14px}
+.mc.r{color:#c8102e}
+.mc.back{background-color:#0f4a32;background-image:repeating-linear-gradient(45deg,transparent 0 5px,rgba(246,241,227,.22) 5px 6px);border:3px solid #fbf8ee}
+.mc.jk{font:600 11px/1.1 Inter,sans-serif;letter-spacing:.02em;text-align:center}
+.mc.jk i{display:block;font-size:20px;color:#c8102e}
+.about .vals{list-style:none;padding:0;margin:8px 0 4px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.vals li{display:flex;align-items:center;gap:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0}
+.vals .mcs{display:flex;flex:none}
+.vals .mcs .mc+.mc{margin-left:-26px}
+.vals .v{display:block;white-space:nowrap;font:400 21px/1.1 "DM Serif Display",Georgia,serif;color:var(--ink)}
+.vals .n{display:block;font-size:13px;color:var(--mute)}
+.about .vals li.wide{grid-column:1/-1}
+.layout{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:8px 0 6px}
+.g3{display:grid;grid-template-columns:repeat(3,46px);gap:6px}
+.piles{display:flex;gap:8px}
+.piles figure{margin:0;text-align:center;font-size:13px;color:var(--mute)}
+.piles .mc{display:grid;margin-bottom:4px}
+.about h2{font:400 26px/1.15 "DM Serif Display",Georgia,serif;margin:0 0 8px}
+.about h3{font-size:16px;margin:18px 0 4px}
+.about p,.about li{color:var(--mute);margin:0 0 8px}
+.about ul{padding-left:20px;margin:0}
+</style>
+<section class="about play" aria-labelledby="play-h">
+  <h2 id="play-h" tabindex="-1">How to play Golf with Tee &amp; Tally</h2>
+  <p class="lead">Golf is a card game played over 9 or 18 rounds, called holes, and the lowest total at the end wins. We play 9-card Golf: three rows, three columns. Tee &amp; Tally does the math, then crowns gold, silver and bronze on a podium you can share with #TeeAndTally.</p>
+  <div class="pcols">
+    <div>
+      <h3>What you need</h3>
+      <ul>
+        <li>Two decks of normal playing cards. Keep the jokers in.</li>
+        <li>At least 3 players</li>
+        <li>And of course, the Tee &amp; Tally score tracker. Open the Menu to add everyone and pick 9 or 18 holes.</li>
+      </ul>
+
+      <h3>The deal: three rows, three columns</h3>
+      <div class="layout">
+        <div class="g3" role="img" aria-label="A player's nine cards in three rows of three. Most are face down; an 8 of diamonds, 6 of clubs and 4 of clubs have been turned face up.">
+          <span class="mc back"></span><span class="mc back"></span><span class="mc r"><b>8</b><i>♦</i></span>
+          <span class="mc back"></span><span class="mc"><b>6</b><i>♣</i></span><span class="mc back"></span>
+          <span class="mc"><b>4</b><i>♣</i></span><span class="mc back"></span><span class="mc back"></span>
+        </div>
+        <div class="piles" aria-hidden="true">
+          <figure><span class="mc back"></span>Draw</figure>
+          <figure><span class="mc"><b>Q</b><i>♣</i></span>Discard</figure>
+        </div>
+      </div>
+      <p>Each player gets nine cards face down in a 3 × 3 grid. Put the rest face down as the draw pile, and flip the top card over to start the discard pile.</p>
+
+      <h3>Card values</h3>
+      <ul class="vals">
+        <li><span class="mcs" aria-hidden="true"><span class="mc"><b>A</b><i>♠</i></span></span><span><span class="v">1</span><span class="n">Ace</span></span></li>
+        <li><span class="mcs" aria-hidden="true"><span class="mc r"><b>2</b><i>♥</i></span><span class="mc"><b>10</b><i>♣</i></span></span><span><span class="v">Face value</span><span class="n">2 through 10</span></span></li>
+        <li><span class="mcs" aria-hidden="true"><span class="mc r"><b>J</b><i>♦</i></span><span class="mc"><b>Q</b><i>♣</i></span><span class="mc r"><b>K</b><i>♥</i></span></span><span><span class="v">10</span><span class="n">Jack, queen, king</span></span></li>
+        <li><span class="mcs" aria-hidden="true"><span class="mc jk"><i>★</i>JOKER</span></span><span><span class="v">−2</span><span class="n">Joker</span></span></li>
+        <li class="wide"><span class="mcs" aria-hidden="true"><span class="mc"><b>7</b><i>♠</i></span><span class="mc r"><b>7</b><i>♥</i></span><span class="mc r"><b>7</b><i>♦</i></span></span><span><span class="v">0</span><span class="n">Three matching cards in a row (side to side). Columns don't count.</span></span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Playing a hole</h3>
+      <ol>
+        <li>To start, each player turns three of their cards face up.</li>
+        <li>On your turn, draw the top card from the draw pile or the discard pile.</li>
+        <li>Swap it for any card in your grid, face up or face down, and discard the card you replaced. Or discard the card you drew and turn one of your face-down cards over. Careful: don't discard something the next player needs!</li>
+        <li>When one player has all nine cards face up, everyone else gets one last turn. So play quick, and play smart!</li>
+        <li>Turn every card face up and add up your grid. Any row of three matching cards scores zero. Enter each player's total for that hole on the scorecard. Jokers can push it below zero, and that's fine.</li>
+      </ol>
+
+      <h3>Try a variation</h3>
+      <p>We're pro variation. Mix in any of these, or invent your own. The scorecard works the same either way.</p>
+      <ul>
+        <li><b>Penalty stroke.</b> If the player who flips their last card doesn't have the lowest score for that hole, their score doubles.</li>
+        <li><b>Mulligan.</b> Once per game, each player can put a drawn card back and draw again.</li>
+        <li><b>Clean sweep.</b> Columns of three matching cards score zero too, not just rows.</li>
+        <li><b>Back nine.</b> In an 18-hole game, scores on the last hole count double. Comebacks welcome.</li>
+      </ul>
+
+      <h3>Keeping score</h3>
+      <ul>
+        <li>Running totals appear thru holes 3, 6, 9, 12, 15 and 18, and the leader is marked in red. The pills up top show the standings.</li>
+        <li>Tap a player's name to rename them, or use the Menu to add or remove players mid-game.</li>
+        <li>When the last hole is in, tap <b>Game over · see the podium</b>. Then hit <b>Share your victory</b> and post it with #TeeAndTally.</li>
+        <li>New game keeps your players and clears the scores. Everything is saved on this device.</li>
+        <li>Tablets and laptops show holes across like a printed scorecard; phones list holes down the page.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{background:var(--felt);color:var(--ivory);padding:28px max(5vw,16px) max(28px,env(safe-area-inset-bottom));text-align:center}
+.foot :focus-visible{outline-color:var(--ivory)}
+.foot .fm{font:400 34px/1 Yellowtail,cursive;margin:0 0 4px;transform:rotate(-3deg);display:inline-block}
+.foot p{margin:4px 0;color:rgba(246,241,227,.88);font-size:15px}
+.bmc{display:inline-flex;align-items:center;gap:10px;margin-top:12px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--gold);color:#0f2e20;font-weight:700;text-decoration:none}
+.bmc:hover{filter:brightness(1.06)}
+.bmc svg{width:20px;height:20px;flex:none}
+</style>
+<footer class="foot" id="foot">
+  <p class="fm" aria-hidden="true">Tee &amp; Tally</p>
+  <p>Share your podium with <b>#TeeAndTally</b></p>
+  <a class="bmc" href="https://buymeacoffee.com/cavlemasters" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2.5c-.6 1 .6 1.6 0 2.6M12 2.5c-.6 1 .6 1.6 0 2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    Buy me a coffee<span class="sr"> (opens in a new tab)</span>
+  </a>
+</footer>
+
+<style>
+.gwrap{border:1px solid var(--line);border-radius:14px;overflow:auto;background:var(--card)}
+.gwrap.tall{max-height:var(--gridmax,78vh)}
+#app{display:flex;flex-direction:column;min-height:calc(100vh - var(--hh,150px) - 14px);min-height:calc(100svh - var(--hh,150px) - 14px)}
+.hp{margin-top:auto;align-self:center;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:12px 16px 0;color:var(--mute);font-weight:600;font-size:15px;text-decoration:none}
+.hp:hover{color:var(--ink)}
+.gwrap.tall~.hp{display:none}
+/* holes-across scorecard */
+.tw{table-layout:fixed;width:100%;min-width:640px}
+.tw col.cn{width:136px}
+.tw thead th{padding:8px 0;font-size:14px;color:var(--mute);font-weight:600;position:static}
+.tw thead th.cpc{background:light-dark(#d9ebe1,#163024);color:light-dark(#0f5a3c,#8fdcb3);font-size:13px;line-height:1.1}
+.tw th.nmc{position:sticky;left:0;z-index:1;background:var(--soft);border-right:1px solid var(--line);padding:0 2px 0 8px}
+.tw td{border-left:1px solid var(--line)}
+.tw .cell input{height:var(--rowh,50px);font-size:clamp(17px,calc(var(--rowh,50px) * .34),24px);padding:0}
+.tw td.tot{background:light-dark(#eaf3ee,#12261c);padding:0 2px;height:var(--rowh,50px)}
+.tw td.tot b{font-size:clamp(20px,calc(var(--rowh,50px) * .4),28px)}
+.tw td.tot.ld{box-shadow:inset 0 -3px 0 var(--red)}
+.tw tr:last-child>*{border-bottom:0}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+th,td{border-bottom:1px solid var(--line);text-align:center;padding:0}
+thead th{position:sticky;top:0;z-index:2;background:var(--soft);padding:8px 6px;vertical-align:top}
+.hc{position:sticky;left:0;z-index:1;background:var(--soft);width:64px;min-width:64px;font-weight:600;font-size:14px;color:var(--mute);border-right:1px solid var(--line)}
+thead .hc{z-index:3}
+.pcol{min-width:92px}
+.ph{display:flex;align-items:center;gap:2px}
+.ph .s{font-size:15px;width:16px;flex:none}
+.ph input{width:100%;border:0;background:transparent;font-weight:600;font-size:16px;text-align:center;padding:6px 2px;border-radius:6px}
+.ph input:hover{background:var(--card)}
+.ph.v{flex-wrap:wrap;justify-content:space-between}
+.ph.v .pname{order:3;flex-basis:100%}
+.pname{flex:1;min-height:44px;border:0;background:none;font-weight:600;font-size:16px;text-align:left;padding:4px;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.pname:hover{background:var(--card);text-decoration:underline dotted;text-underline-offset:3px}
+.ph.v .s{text-align:left;padding-left:4px}
+.x{flex:none;width:36px;height:36px;border:0;background:none;color:var(--mute);border-radius:8px;font-size:18px;line-height:1}
+.x:hover{background:var(--card);color:var(--red)}
+.cell input{width:100%;height:44px;border:0;background:transparent;text-align:center;font-size:18px;font-weight:500;-moz-appearance:textfield}
+.cell input::-webkit-inner-spin-button,.cell input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.cell input:focus-visible,.ph input:focus-visible{outline-offset:-3px}
+.cell input:focus{background:light-dark(#fff4f5,#2a1a1e)}
+tr.cp td,tr.cp th{background:light-dark(#eaf3ee,#12261c);border-bottom:2px solid var(--felt)}
+tr.cp .hc{background:light-dark(#d9ebe1,#163024);color:light-dark(#0f5a3c,#8fdcb3);font-size:13px;line-height:1.15;padding:6px 2px}
+.tot{padding:6px 4px;height:48px}
+.tot b{font:400 22px/1 "DM Serif Display",serif;display:block}
+.tot small{font-size:13px;color:var(--mute);font-weight:600}
+.tot.ld b{color:var(--red)}
+.tot.ld small{color:var(--red)}
+.nop{padding:40px 16px;color:var(--mute);text-align:center}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:46px}
+.seg button{border:0;background:var(--card);padding:0 14px;font-weight:600;color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 12px 10px 16px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 32px);animation:up .2s ease-out;z-index:9}
+.toast button{border:0;background:none;color:light-dark(#ff8a98,#c8102e);font-weight:700;min-height:44px;padding:0 8px}
+.toast .tx{color:var(--bg);font-size:20px;font-weight:400;min-width:44px}
+@keyframes up{from{transform:translate(-50%,10px);opacity:0}}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;z-index:30;background:var(--felt);color:var(--ivory);overflow-y:auto;overscroll-behavior:contain;padding:max(10px,env(safe-area-inset-top)) max(3vw,14px) max(10px,env(safe-area-inset-bottom))}
+.ov :focus-visible{outline:3px solid var(--ivory);outline-offset:3px}
+.sheet{max-width:1180px;margin:0 auto;position:relative;text-align:center}
+.ov .close{position:absolute;right:0;top:0;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,241,227,.4);background:none;color:var(--ivory);font-size:24px;line-height:1}
+.pgrid{display:grid;gap:14px 44px;align-content:center;min-height:calc(100dvh - 20px)}
+@media (min-width:900px) and (orientation:landscape){.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.ov .wm{transform:rotate(-3deg);transform-origin:center;font-size:clamp(34px,min(6vw,6.5vh),52px);margin:2px 0 0}
+.ov h2{font:400 clamp(22px,min(4vw,4.4vh),34px)/1.1 "DM Serif Display",Georgia,serif;margin:6px 0 2px;text-wrap:balance}
+.ov .meta{margin:0;color:rgba(246,241,227,.85);font-size:14px}
+.quip{margin:4px 0 0;color:rgba(246,241,227,.85);font-size:15px;font-style:italic}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.5vw,12px);list-style:none;padding:0;margin:clamp(10px,2.4vh,22px) auto 0;max-width:500px}
+.pod li{flex:1;display:flex;flex-direction:column;align-items:center;max-width:160px}
+.pod .p1{order:2}.pod .p2{order:1}.pod .p3{order:3}
+.medal{width:clamp(38px,6.5vh,62px);height:auto;animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.pod .nm{font-weight:600;font-size:15px;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}
+.pod .sc{font:400 clamp(20px,3.2vh,26px)/1.1 "DM Serif Display",serif;margin:1px 0 6px}
+.blk{width:100%;background:var(--ivory);color:#0f4a32;border-radius:10px 10px 0 0;display:grid;place-items:center;font:400 clamp(24px,4.6vh,42px)/1 "DM Serif Display",serif;transform-origin:bottom;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.p1 .blk{height:clamp(64px,15vh,140px);animation-delay:.5s}.p2 .blk{height:clamp(46px,10.5vh,100px);animation-delay:.25s}.p3 .blk{height:clamp(32px,7vh,68px)}
+.p1 .medal{animation-delay:1.1s}.p2 .medal{animation-delay:.85s}.p3 .medal{animation-delay:.6s}
+@keyframes rise{from{transform:scaleY(0)}}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.base{height:8px;max-width:500px;margin:0 auto;background:rgba(246,241,227,.35);border-radius:0 0 6px 6px}
+.fsw{overflow-x:auto;text-align:left}
+.ov table.fs{width:100%;min-width:0;border-collapse:collapse;font-size:15px}
+.ov .fs caption{text-align:left;font:400 20px/1.2 "DM Serif Display",serif;padding-bottom:4px}
+.ov .fs th,.ov .fs td{position:static;background:none;border-bottom:1px solid rgba(246,241,227,.22);padding:clamp(4px,1vh,9px) 5px;text-align:right;white-space:nowrap;color:var(--ivory)}
+.ov .fs thead th{font-size:13px;font-weight:600;color:rgba(246,241,227,.85);vertical-align:bottom}
+.ov .fs .l{text-align:left;white-space:normal}
+.ov .fs .fin{font:400 19px/1 "DM Serif Display",serif}
+.ov .fs tr.g1 td,.ov .fs tr.g1 th{color:var(--gold)}
+.cta{margin-top:clamp(8px,2vh,20px)}
+.tag{font:400 clamp(32px,min(6vw,6vh),50px)/1 Yellowtail,cursive;margin:0;transform:rotate(-3deg)}
+.how{margin:6px auto 0;color:rgba(246,241,227,.88);font-size:14px;max-width:44ch;text-wrap:balance}
+.oacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.ob{height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(246,241,227,.5);background:none;color:var(--ivory);font-weight:600}
+.ob.pri{background:var(--gold);border-color:var(--gold);color:#0f2e20}
+.omsg{min-height:1.4em;margin:8px 0 0;color:rgba(246,241,227,.9);font-size:14px}
+.omsg:empty{min-height:0}
+.lb{position:fixed;inset:0;z-index:2;background:rgba(4,14,9,.82);display:grid;place-items:center;padding:14px;animation:fade .2s ease-out}
+.lb-card{max-width:min(92vw,520px);text-align:center}
+.lb img{display:block;max-width:100%;max-height:calc(100dvh - 190px);width:auto;height:auto;margin:0 auto;border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.45);-webkit-touch-callout:default}
+.lb-msg{margin:10px 0 0;color:var(--ivory);font-size:15px}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+<script>
+{
+const { createApp, reactive, ref, watch, computed, onMounted, nextTick } = Vue;
+const SUITS = [['♠',0],['♥',1],['♣',0],['♦',1]];
+const KEY = 'golf-card-scorecard-v1';
+const blank = () => Array(18).fill(null);
+const uid = () => Math.random().toString(36).slice(2, 9);
+
+function sample(){
+  const mk = (name, s) => { const a = blank(); s.forEach((v,i)=>a[i]=v); return { id: uid(), name, s: a }; };
+  return { holes: 18, sample: true, players: [
+    mk('Alex', [4, 12, 0, 7]), mk('Jordan', [9, 3, -2, 5]), mk('Sam', [15, 6, 8, 2])
+  ]};
+}
+function load(){
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.players)) return d; } catch(e){}
+  return sample();
+}
+
+/* scoring helpers */
+const has = (p, n) => p.s.slice(0, n).some(v => v !== null);
+const cum = (p, n) => p.s.slice(0, n).reduce((a, v) => a + (v ?? 0), 0);
+function ranks(players, n){
+  const live = players.filter(p => has(p, n));
+  const out = {};
+  live.forEach(p => { const t = cum(p, n); out[p.id] = 1 + live.filter(q => cum(q, n) < t).length; });
+  return out;
+}
+function thruOf(g){
+  let t = 0;
+  g.players.forEach(p => p.s.forEach((v, i) => { if (v !== null && i < g.holes) t = Math.max(t, i + 1); }));
+  return t;
+}
+const suit = i => SUITS[i % 4];
+const isDone = g => g.players.length > 0 && g.players.every(p => p.s[g.holes - 1] !== null);
+
+const Standings = {
+  props: ['g'],
+  emits: ['podium'],
+  computed: {
+    thru(){ return thruOf(this.g); },
+    done(){ return isDone(this.g); },
+    rows(){
+      const n = this.g.holes, r = ranks(this.g.players, n);
+      return this.g.players.map((p, i) => ({ p, i, t: cum(p, n), r: r[p.id] }))
+        .filter(x => x.r).sort((a, b) => a.t - b.t);
+    }
+  },
+  methods: { suit },
+  template: `
+    <h2 class="sr">Standings</h2>
+    <div v-if="rows.length" class="srow">
+      <ol class="stand" tabindex="0" aria-label="Standings, lowest score first">
+        <li v-for="x in rows" :key="x.p.id" class="pill" :class="{lead:x.r===1}">
+          <span class="sr">{{ x.r === 1 ? 'Leader' : 'Place ' + x.r }}: {{ x.p.name }}, {{ x.t }} points</span>
+          <span class="pr" aria-hidden="true">{{ x.r }}</span>
+          <span class="ps" :class="{r:suit(x.i)[1]}" aria-hidden="true">{{ suit(x.i)[0] }}</span>
+          <span class="pnm" aria-hidden="true">{{ x.p.name }}</span>
+          <span class="pt" aria-hidden="true">{{ x.t }}</span>
+        </li>
+      </ol>
+      <div class="thru">
+        <span v-if="!done">{{ 'Thru hole ' + thru + ' of ' + g.holes }}</span>
+        <button v-if="done" type="button" class="podbtn" @click="$emit('podium')">Game over · see the podium</button>
+      </div>
+    </div>
+    <div v-else class="empty-st">Add players and enter scores to see standings.</div>`
+};
+
+const ScoreGrid = {
+  props: ['g', 'wide'],
+  emits: ['remove', 'add', 'rename'],
+  computed: {
+    holes(){ return Array.from({ length: this.g.holes }, (_, i) => i + 1); },
+    cols(){
+      const c = [];
+      this.holes.forEach(h => { c.push({ h, k: 'h' + h }); if (h % 3 === 0) c.push({ h, cp: true, k: 'c' + h }); });
+      return c;
+    },
+    cpRanks(){
+      const o = {};
+      for (let n = 3; n <= this.g.holes; n += 3) o[n] = ranks(this.g.players, n);
+      return o;
+    }
+  },
+  methods: {
+    suit, has, cum,
+    set(p, h, raw){
+      const v = parseInt(raw, 10);
+      p.s[h - 1] = Number.isNaN(v) ? null : v;
+      this.g.sample = false;
+    },
+    /* Enter jumps to the next player on the same hole, then on to the next hole */
+    next(e, pi, h){
+      e.preventDefault();
+      let np = pi + 1, nh = h;
+      if (np >= this.g.players.length){ np = 0; nh = h + 1; }
+      if (nh > this.g.holes){ e.target.blur(); return; }
+      const el = this.$el.querySelector('[data-c="' + np + '-' + nh + '"]');
+      if (el){ el.focus(); el.select && el.select(); }
+    }
+  },
+  template: `
+    <div class="gwrap" v-if="g.players.length && wide">
+      <table class="tw">
+        <caption class="sr">Scorecard, {{ g.holes }} holes. Players in rows, holes in columns, with running totals after every third hole.</caption>
+        <colgroup><col class="cn"><col v-for="c in cols" :key="c.k"></colgroup>
+        <thead><tr>
+          <th class="nmc" style="text-align:left" scope="col">Player</th>
+          <th v-for="c in cols" :key="c.k" :class="{cpc:c.cp}" scope="col">
+            <template v-if="c.cp">Thru<br>{{ c.h }}<span class="sr"> total</span></template><template v-else><span class="sr">Hole </span>{{ c.h }}</template>
+          </th>
+        </tr></thead>
+        <tbody>
+          <tr v-for="(p, i) in g.players" :key="p.id">
+            <th class="nmc" scope="row">
+              <div class="ph">
+                <span class="s" :class="{red:suit(i)[1]}" aria-hidden="true">{{ suit(i)[0] }}</span>
+                <button type="button" class="pname" @click="$emit('rename', p)" :aria-label="'Rename ' + (p.name || 'player ' + (i+1))">{{ p.name || 'Player ' + (i+1) }}</button>
+                <button class="x" @click="$emit('remove', p)" :aria-label="'Remove ' + (p.name || 'player ' + (i+1))">×</button>
+              </div>
+            </th>
+            <template v-for="c in cols" :key="c.k">
+              <td v-if="c.cp" class="tot" :class="{ld: cpRanks[c.h][p.id] === 1}">
+                <template v-if="has(p, c.h)"><b>{{ cum(p, c.h) }}</b><span class="sr">{{ cpRanks[c.h][p.id] === 1 ? ', leader' : ', place ' + cpRanks[c.h][p.id] }}</span></template>
+                <template v-else><b style="color:var(--mute)" aria-hidden="true">–</b><span class="sr">No scores yet</span></template>
+              </td>
+              <td v-else class="cell">
+                <input type="number" step="1" :value="p.s[c.h-1] ?? ''" @input="set(p, c.h, $event.target.value)"
+                  @keydown.enter="next($event, i, c.h)" :data-c="i + '-' + c.h"
+                  :aria-label="(p.name || 'Player ' + (i+1)) + ', hole ' + c.h + ' score'" enterkeyhint="next">
+              </td>
+            </template>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gwrap tall" v-else-if="g.players.length">
+      <table style="table-layout:fixed" :style="{width: (64 + g.players.length * 96) + 'px'}">
+        <caption class="sr">Scorecard, {{ g.holes }} holes. Holes in rows, players in columns, with running totals after every third hole.</caption>
+        <colgroup><col style="width:64px"><col v-for="p in g.players" :key="p.id"></colgroup>
+        <thead><tr>
+          <th class="hc" scope="col">Hole</th>
+          <th v-for="(p, i) in g.players" :key="p.id" class="pcol" scope="col">
+            <div class="ph v">
+              <span class="s" :class="{red:suit(i)[1]}" aria-hidden="true">{{ suit(i)[0] }}</span>
+              <button type="button" class="pname" @click="$emit('rename', p)" :aria-label="'Rename ' + (p.name || 'player ' + (i+1))" style="text-align:center">{{ p.name || 'Player ' + (i+1) }}</button>
+              <button class="x" @click="$emit('remove', p)" :aria-label="'Remove ' + (p.name || 'player ' + (i+1))">×</button>
+            </div>
+          </th>
+        </tr></thead>
+        <tbody>
+          <template v-for="h in holes" :key="h">
+            <tr>
+              <th class="hc" scope="row">{{ h }}</th>
+              <td v-for="(p, i) in g.players" :key="p.id" class="cell">
+                <input type="number" step="1" :value="p.s[h-1] ?? ''" @input="set(p, h, $event.target.value)"
+                  @keydown.enter="next($event, i, h)" :data-c="i + '-' + h"
+                  :aria-label="(p.name || 'Player ' + (i+1)) + ', hole ' + h + ' score'" enterkeyhint="next">
+              </td>
+            </tr>
+            <tr v-if="h % 3 === 0" class="cp">
+              <th class="hc" scope="row">Thru<br>{{ h }}<span class="sr"> total</span></th>
+              <td v-for="p in g.players" :key="p.id" class="tot" :class="{ld: cpRanks[h][p.id] === 1}">
+                <template v-if="has(p, h)">
+                  <b>{{ cum(p, h) }}</b>
+                  <small>{{ cpRanks[h][p.id] === 1 ? 'Leader' : '#' + cpRanks[h][p.id] }}</small>
+                </template>
+                <template v-else><b style="color:var(--mute)" aria-hidden="true">–</b><span class="sr">No scores yet</span></template>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+    <div v-else class="gwrap nop"><p style="margin:0 0 12px">No players yet.</p><button type="button" class="btn pri" @click="$emit('add')">Add players</button></div>`
+};
+
+/* ---------- end-of-game podium ---------- */
+const MEDALS = [
+  { name: 'Gold',   a: '#f7df8e', b: '#c9982b', ink: '#5a3d00' },
+  { name: 'Silver', a: '#f3f4f5', b: '#9aa2aa', ink: '#33393f' },
+  { name: 'Bronze', a: '#efb784', b: '#a5622c', ink: '#4a2508' }
+];
+const ORD = ['1st', '2nd', '3rd'];
+const QUIPS = [
+  'Bragging rights, officially secured.',
+  'Lowest score, highest honors.',
+  'The scorecard never lies.',
+  'Frame it. Post it. Gloat a little.',
+  'Somebody check the deck. That was suspiciously good.',
+  'Fewer points, more glory.',
+  'Golf without the sunburn.',
+  'Under par and over the moon.'
+];
+
+function fit(ctx, text, max){
+  if (ctx.measureText(text).width <= max) return text;
+  let t = text;
+  while (t.length > 1 && ctx.measureText(t + '…').width > max) t = t.slice(0, -1);
+  return t + '…';
+}
+function drawMedal(ctx, cx, cy, r, m, label){
+  ctx.save();
+  ctx.fillStyle = '#f6f1e3';
+  ctx.beginPath(); ctx.moveTo(cx - r*.95, cy - r*2.3); ctx.lineTo(cx - r*.25, cy - r*2.3); ctx.lineTo(cx + r*.25, cy - r*.8); ctx.lineTo(cx - r*.45, cy - r*.8); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#c8102e';
+  ctx.beginPath(); ctx.moveTo(cx + r*.95, cy - r*2.3); ctx.lineTo(cx + r*.25, cy - r*2.3); ctx.lineTo(cx - r*.25, cy - r*.8); ctx.lineTo(cx + r*.45, cy - r*.8); ctx.closePath(); ctx.fill();
+  const gr = ctx.createRadialGradient(cx - r*.35, cy - r*.4, r*.1, cx, cy, r);
+  gr.addColorStop(0, m.a); gr.addColorStop(1, m.b);
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = r*.07;
+  ctx.beginPath(); ctx.arc(cx, cy, r*.78, 0, Math.PI*2); ctx.stroke();
+  ctx.fillStyle = m.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `400 ${Math.round(r*.95)}px "DM Serif Display", Georgia, serif`;
+  ctx.fillText(label, cx, cy + r*.06);
+  ctx.restore();
+}
+
+async function renderCard(d){
+  try { await Promise.all(['130px Yellowtail', '56px "DM Serif Display"', '600 34px Inter', '400 24px Inter'].map(f => document.fonts.load(f))); } catch(e){}
+  const W = 1080, rowH = 62, top0 = 930;
+  const H = Math.max(1350, top0 + d.list.length * rowH + 200);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  const IV = '#f6f1e3', IV2 = 'rgba(246,241,227,.78)', GOLD = '#e2bf5a';
+  x.fillStyle = '#0f4a32'; x.fillRect(0, 0, W, H);
+  x.strokeStyle = 'rgba(246,241,227,.35)'; x.lineWidth = 3; x.strokeRect(28, 28, W - 56, H - 56);
+
+  x.textAlign = 'center'; x.fillStyle = IV;
+  x.save(); x.translate(W/2, 175); x.rotate(-0.05);
+  x.font = '400 140px Yellowtail, "Brush Script MT", cursive'; x.fillText('Tee & Tally', 0, 0); x.restore();
+  x.font = '400 28px Inter, sans-serif'; x.fillStyle = IV2;
+  x.fillText(d.label, W/2, 245);
+
+  const base = 820, spots = [[540, 240], [290, 175], [790, 125]];
+  d.tiers.forEach((t, k) => {
+    const [cx, h] = spots[k], tp = base - h;
+    x.fillStyle = IV; x.beginPath(); x.roundRect(cx - 118, tp, 236, h, [16, 16, 0, 0]); x.fill();
+    x.fillStyle = '#0f4a32'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `400 ${k ? 84 : 104}px "DM Serif Display", Georgia, serif`; x.fillText(ORD[k], cx, tp + h/2 + 6);
+    x.textBaseline = 'alphabetic'; x.fillStyle = IV;
+    x.font = '400 58px "DM Serif Display", Georgia, serif'; x.fillText(String(t.t), cx, tp - 22);
+    x.font = '600 32px Inter, sans-serif'; x.fillText(fit(x, t.names.join(' & '), 250), cx, tp - 92);
+    drawMedal(x, cx, tp - 175, 50, MEDALS[k], String(k + 1));
+  });
+  x.fillStyle = 'rgba(246,241,227,.35)'; x.fillRect(150, base, 780, 12);
+
+  const finX = 1005, step = d.cps.length > 3 ? 92 : 120, cpX = d.cps.map((_, i) => finX - 130 - (d.cps.length - 1 - i) * step);
+  const nameMax = (cpX[0] ?? finX - 130) - 60 - 140;
+  let y = top0 - 30;
+  x.font = '600 20px Inter, sans-serif'; x.fillStyle = IV2; x.textAlign = 'left';
+  x.fillText('Player', 140, y);
+  x.textAlign = 'right';
+  d.cps.forEach((cp, i) => x.fillText('Thru ' + cp, cpX[i], y));
+  x.fillText('Final', finX, y);
+  d.list.forEach((r, i) => {
+    const yy = top0 + i * rowH + 20;
+    x.strokeStyle = 'rgba(246,241,227,.2)'; x.lineWidth = 1.5;
+    x.beginPath(); x.moveTo(70, yy - 42); x.lineTo(W - 70, yy - 42); x.stroke();
+    x.fillStyle = r.r === 1 ? GOLD : IV;
+    x.textAlign = 'left'; x.font = '400 30px "DM Serif Display", serif'; x.fillText(String(r.r), 80, yy);
+    x.font = '600 28px Inter, sans-serif'; x.fillText(fit(x, r.p.name, nameMax), 140, yy);
+    x.textAlign = 'right'; x.font = '400 26px Inter, sans-serif';
+    d.cps.forEach((cp, k) => x.fillText(has(r.p, cp) ? String(cum(r.p, cp)) : '–', cpX[k], yy));
+    x.font = '400 34px "DM Serif Display", serif'; x.fillText(String(r.t), finX, yy);
+  });
+
+  x.textAlign = 'center'; x.fillStyle = IV;
+  x.font = '400 78px Yellowtail, cursive'; x.fillText('#TeeAndTally', W/2, H - 100);
+  x.font = '400 24px Inter, sans-serif'; x.fillStyle = IV2;
+  x.fillText('Share your victory · lowest score wins', W/2, H - 56);
+  return new Promise(res => c.toBlob(res, 'image/png'));
+}
+
+/* ---------- slide-in game menu (dialog) ---------- */
+const Drawer = {
+  props: ['focusSel', 'center', 'labelledby'],
+  emits: ['close'],
+  mounted(){
+    this.prev = document.activeElement;
+    for (const id of ['top', 'main', 'foot']) { const el = document.getElementById(id); if (el) el.inert = true; }
+    document.body.style.overflow = 'hidden';
+    this.$nextTick(() => {
+      const t = this.$el.querySelector(this.focusSel || 'h2');
+      if (t){ t.focus(); if (t.select) t.select(); }
+    });
+    this.onKey = e => { if (e.key === 'Escape') this.$emit('close'); };
+    document.addEventListener('keydown', this.onKey);
+  },
+  unmounted(){
+    for (const id of ['top', 'main', 'foot']) { const el = document.getElementById(id); if (el) el.inert = false; }
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', this.onKey);
+    const back = this.prev && document.contains(this.prev) ? this.prev : document.querySelector('.menubtn');
+    if (back && !document.querySelector('.ov')) back.focus();
+  },
+  methods: {
+    click(e){ if (e.target.closest('[data-close]')) this.$emit('close'); },
+    trap(e){
+      const f = [...this.$el.querySelectorAll('button,input,[href]')].filter(el => !el.disabled && el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  },
+  template: `
+    <div :class="center ? 'md-bg' : 'dw-bg'" @click.self="$emit('close')">
+      <div :class="center ? 'md' : 'dw'" role="dialog" aria-modal="true" :aria-labelledby="labelledby" @keydown.tab="trap" @click="click"><slot></slot></div>
+    </div>`
+};
+
+const Podium = {
+  props: ['g'],
+  emits: ['close'],
+  data(){ return { img: null, blob: null, msg: '', busy: false, shot: false, dl: null, framed: window.self !== window.top, MEDALS, ORD, qi: Math.floor(Math.random() * 1000) } },
+  computed: {
+    n(){ return this.g.holes; },
+    thru(){ return thruOf(this.g); },
+    list(){
+      const n = this.n, r = ranks(this.g.players, n);
+      return this.g.players.map((p, i) => ({ p, i, t: cum(p, n), r: r[p.id] })).filter(x => x.r).sort((a, b) => a.r - b.r);
+    },
+    tiers(){
+      return [...new Set(this.list.map(x => x.t))].slice(0, 3)
+        .map((t, k) => ({ k, t, names: this.list.filter(x => x.t === t).map(x => x.p.name || 'Player') }));
+    },
+    cps(){ const a = []; for (let c = 3; c <= this.n; c += 3) a.push(c); return a; },
+    meta(){
+      const dt = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+      return this.n + ' holes · ' + dt;
+    },
+    label(){ return (this.thru >= this.n ? 'Final results' : 'Results thru hole ' + this.thru) + ' · ' + this.meta; },
+    crown(){
+      const w = this.tiers[0];
+      if (!w) return 'No scores yet';
+      const who = w.names.join(' & ');
+      if (this.thru < this.n) return who + (w.names.length > 1 ? ' share the lead' : ' leads the pack');
+      return who + (w.names.length > 1 ? ' share the crown!' : ' takes the crown!');
+    },
+    quip(){ return QUIPS[this.qi % QUIPS.length]; },
+    caption(){
+      const m = ['🥇', '🥈', '🥉'];
+      const w = this.tiers[0] ? this.tiers[0].names.join(' & ') : '';
+      return '🏆 ' + w + (this.tiers[0] && this.tiers[0].names.length > 1 ? ' share' : ' takes') + ' the crown at card golf night!\n' +
+        this.tiers.map((t, k) => m[k] + ' ' + t.names.join(' & ') + ' · ' + t.t).join('\n') +
+        '\nLowest score wins. Think you can beat us? #TeeAndTally';
+    },
+    alt(){
+      return 'Tee & Tally ' + this.label + '. ' + this.tiers.map((t, k) => MEDALS[k].name + ': ' + t.names.join(' and ') + ', ' + t.t).join('. ') +
+        '. Full standings: ' + this.list.map(r => r.r + ' ' + r.p.name + ' ' + r.t).join(', ') + '.';
+    }
+  },
+  mounted(){
+    this.prev = document.activeElement;
+    for (const id of ['top', 'main', 'foot']) { const el = document.getElementById(id); if (el) el.inert = true; }
+    document.body.style.overflow = 'hidden';
+    this.$nextTick(() => this.$refs.h && this.$refs.h.focus());
+    this.onKey = e => { if (e.key === 'Escape') { if (this.shot) this.shot = false; else this.$emit('close'); } };
+    document.addEventListener('keydown', this.onKey);
+    try { if (window.claude && claude.use) claude.use('downloads').then(d => { this.dl = d; }).catch(() => {}); } catch(e){}
+  },
+  unmounted(){
+    for (const id of ['top', 'main', 'foot']) { const el = document.getElementById(id); if (el) el.inert = false; }
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', this.onKey);
+    if (this.img) URL.revokeObjectURL(this.img);
+    if (this.prev && this.prev.focus) this.prev.focus();
+  },
+  methods: {
+    has, cum,
+    trap(e){
+      const f = [...(this.shot ? this.$el.querySelector('.lb') : this.$el).querySelectorAll('button,[href],[tabindex="0"]')].filter(el => !el.disabled && el.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    },
+    async make(){
+      this.busy = true; this.msg = 'Making your share image…';
+      try {
+        this.blob = await renderCard({ list: this.list, tiers: this.tiers, cps: this.cps, label: this.label });
+        if (this.img) URL.revokeObjectURL(this.img);
+        this.img = URL.createObjectURL(this.blob);
+        this.msg = this.dl ? 'Image ready. Save it, or press and hold it to share.' : 'Image ready. Press and hold it to save or share.';
+        this.shot = true;
+        this.$nextTick(() => this.$refs.done && this.$refs.done.focus());
+      } catch(e){ this.msg = "Couldn't make the image on this device."; }
+      this.busy = false;
+    },
+    async share(){
+      /* On a normal web page (e.g. Netlify), open the phone's share sheet with the image and caption */
+      if (!this.framed && navigator.share && navigator.canShare){
+        if (!this.blob) await this.make();
+        const file = this.blob && new File([this.blob], 'tee-and-tally-results.png', { type: 'image/png' });
+        if (file && navigator.canShare({ files: [file] })){
+          try { await navigator.share({ files: [file], text: this.caption }); this.msg = 'Shared. Thanks for using #TeeAndTally!'; return; }
+          catch(e){ if (e && e.name === 'AbortError') { this.msg = 'Share cancelled.'; return; } }
+        }
+      }
+      let cp;
+      try { cp = navigator.clipboard.writeText(this.caption).then(() => true, () => false); } catch(e){ cp = Promise.resolve(false); }
+      await this.make();
+      const copied = await Promise.race([cp, new Promise(r => setTimeout(() => r(false), 1500))]);
+      if (!this.img) return;
+      this.msg = (copied ? 'Caption copied. ' : '') + (this.dl ? 'Save the image, or press and hold it to share. Tag it #TeeAndTally!' : 'Press and hold the image to save or share it. Tag it #TeeAndTally!');
+    },
+    async save(){
+      if (!this.blob) return;
+      if (!this.dl){
+        const a = document.createElement('a');
+        a.href = this.img; a.download = 'tee-and-tally-results.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        this.msg = 'Image saved.';
+        return;
+      }
+      try { await this.dl.save({ filename: 'tee-and-tally-results.png', data: this.blob }); this.msg = 'Image saved.'; }
+      catch(e){
+        if (e && e.code === 'declined') this.msg = 'Save cancelled.';
+        else if (e && e.code === 'rate_limited') this.msg = 'One moment, then try again.';
+        else { this.dl = null; this.msg = 'Saving isn’t available here. Press and hold the image to save it.'; }
+      }
+    },
+    async copyCap(){
+      try { await navigator.clipboard.writeText(this.caption); this.msg = 'Caption copied with #TeeAndTally.'; }
+      catch(e){ this.msg = "Couldn't copy on this device."; }
+    }
+  },
+  template: `
+    <div class="ov" role="dialog" aria-modal="true" aria-labelledby="pod-h" @keydown.tab="trap">
+      <div class="sheet">
+        <button type="button" class="close" @click="$emit('close')" aria-label="Close results and return to scorecard">×</button>
+
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+          <radialGradient v-for="(m, k) in MEDALS" :key="k" :id="'mg' + k" cx="35%" cy="30%" r="75%"><stop offset="0" :stop-color="m.a"/><stop offset="1" :stop-color="m.b"/></radialGradient>
+        </defs></svg>
+
+        <div class="pgrid">
+          <div class="pleft">
+            <p class="wm" aria-hidden="true">Tee &amp; Tally</p>
+            <h2 id="pod-h" ref="h" tabindex="-1">{{ crown }}</h2>
+            <p class="meta">{{ label }}</p>
+            <p class="quip">{{ quip }}</p>
+            <ol class="pod" aria-label="Podium">
+              <li v-for="t in tiers" :key="t.k" :class="'p' + (t.k + 1)">
+                <span class="sr">{{ MEDALS[t.k].name }}: {{ t.names.join(' and ') }}, {{ t.t }} points</span>
+                <svg class="medal" viewBox="0 0 80 112" aria-hidden="true">
+                  <path d="M10 0h22l14 46H26z" fill="#f6f1e3"/><path d="M70 0H48L34 46h20z" fill="#c8102e"/>
+                  <circle cx="40" cy="74" r="34" :fill="'url(#mg' + t.k + ')'"/>
+                  <circle cx="40" cy="74" r="26" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
+                  <text x="40" y="86" text-anchor="middle" font-family="DM Serif Display, Georgia, serif" font-size="34" :fill="MEDALS[t.k].ink">{{ t.k + 1 }}</text>
+                </svg>
+                <div class="nm" aria-hidden="true">{{ t.names.join(' & ') }}</div>
+                <div class="sc" aria-hidden="true">{{ t.t }}</div>
+                <div class="blk" aria-hidden="true">{{ ORD[t.k] }}</div>
+              </li>
+            </ol>
+            <div class="base" aria-hidden="true"></div>
+          </div>
+
+          <div class="pright">
+            <div class="fsw" tabindex="0" role="region" aria-label="Full scores">
+              <table class="fs">
+                <caption>Full scores</caption>
+                <thead><tr>
+                  <th scope="col" class="l"><span class="sr">Place</span></th><th scope="col" class="l">Player</th>
+                  <th v-for="c in cps" :key="c" scope="col">Thru {{ c }}</th>
+                  <th scope="col">Final</th>
+                </tr></thead>
+                <tbody>
+                  <tr v-for="r in list" :key="r.p.id" :class="{g1: r.r === 1}">
+                    <td class="l">{{ r.r }}</td>
+                    <th scope="row" class="l">{{ r.p.name }}</th>
+                    <td v-for="c in cps" :key="c">{{ has(r.p, c) ? cum(r.p, c) : '–' }}</td>
+                    <td class="fin">{{ r.t }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <section class="cta" aria-labelledby="cta-h">
+              <h3 id="cta-h" class="tag">#TeeAndTally</h3>
+              <p class="how">Share your victory. Post the podium with the hashtag so every game night lands in one place.</p>
+              <div class="oacts">
+                <button type="button" class="ob pri" @click="share" :disabled="busy">Share your victory</button>
+                <button type="button" class="ob" @click="copyCap">Copy caption</button>
+                <button type="button" class="ob" @click="$emit('close')">Back to scorecard</button>
+              </div>
+              <p class="omsg" role="status" aria-live="polite">{{ shot ? '' : msg }}</p>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div class="lb" v-if="shot" @click.self="shot = false">
+        <div class="lb-card" role="group" aria-labelledby="lb-h">
+          <h3 id="lb-h" class="sr">Your share image</h3>
+          <img :src="img" :alt="alt">
+          <p class="lb-msg" role="status">{{ msg }}</p>
+          <div class="oacts">
+            <button type="button" class="ob pri" v-if="dl || !framed" @click="save">Save image</button>
+            <button type="button" class="ob" @click="copyCap">Copy caption</button>
+            <button type="button" class="ob" ref="done" @click="shot = false">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>`
+};
+
+
+const app = createApp({
+  setup(){
+    const g = reactive(load());
+    if (!('layout' in g)) g.layout = null;
+    const mq = window.matchMedia('(min-width: 900px)');
+    const bigScreen = ref(mq.matches);
+    try { mq.addEventListener('change', e => bigScreen.value = e.matches); } catch(e){}
+    const wide = computed(() => g.layout ? g.layout === 'across' : bigScreen.value);
+    const newName = ref('');
+    const podium = ref(false);
+    const menu = ref(false);
+    const menuFocusAdd = ref(false);
+    const menuBtn = ref(null);
+    const addErr = ref('');
+    const ren = ref(null), renVal = ref(''), renErr = ref('');
+    const taken = (name, exceptId) => g.players.some(p => p.id !== exceptId && (p.name || '').trim().toLowerCase() === name.toLowerCase());
+    const dupeMsg = n => n + ' is already playing. Try a nickname or last initial, like "' + n + ' B."';
+    function startRename(p){ ren.value = p; renVal.value = p.name || ''; renErr.value = ''; }
+    function saveRename(){
+      const v = renVal.value.trim();
+      if (!v){ renErr.value = 'Enter a name.'; return; }
+      if (taken(v, ren.value.id)){ renErr.value = dupeMsg(v); return; }
+      ren.value.name = v; g.sample = false; ren.value = null;
+    }
+    function openMenu(add){ menuFocusAdd.value = !!add; menu.value = true; }
+    function finish(){ menu.value = false; podium.value = true; }
+    const anyScores = computed(() => g.players.some(p => p.s.some(v => v !== null)));
+    const toast = ref(null);
+    let timer;
+    watch(g, v => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }, { deep: true });
+
+    /* keep the first screen focused on the scorecard: size rows (holes across) or the scroll box (holes down) to the viewport */
+    const root = document.documentElement;
+    function fit(){
+      const top = document.getElementById('top');
+      if (top) root.style.setProperty('--hh', top.offsetHeight + 'px');
+      const w = document.querySelector('#app .gwrap');
+      if (!w) return;
+      const y = w.getBoundingClientRect().top + window.scrollY;
+      const avail = window.innerHeight - y - 16;
+      root.style.setProperty('--gridmax', Math.max(320, avail) + 'px');
+      const th = (w.querySelector('thead') || {}).offsetHeight || 46;
+      const n = Math.max(1, g.players.length);
+      root.style.setProperty('--rowh', Math.max(50, Math.min(84, Math.floor((avail - th - 2) / n))) + 'px');
+    }
+    const refit = () => nextTick(fit);
+    onMounted(() => {
+      refit();
+      window.addEventListener('resize', refit);
+      try { const ro = new ResizeObserver(refit); ro.observe(document.getElementById('top')); } catch(e){}
+    });
+    watch(() => [g.players.length, g.holes, g.sample, g.layout], refit);
+
+    const snap = () => JSON.parse(JSON.stringify(g));
+    function show(msg, undo){
+      clearTimeout(timer);
+      toast.value = { msg, undo };
+      resume();
+    }
+    const hold = () => clearTimeout(timer);
+    function resume(){ clearTimeout(timer); timer = setTimeout(() => toast.value = null, 10000); }
+
+    /* screen-reader announcement of the leader, after typing settles */
+    const said = ref('');
+    let sayT;
+    watch(() => g.players.map(p => p.s.join(',')).join('|') + g.holes, () => {
+      clearTimeout(sayT);
+      sayT = setTimeout(() => {
+        const n = g.holes, t = thruOf(g), r = ranks(g.players, n);
+        const leads = g.players.filter(p => r[p.id] === 1);
+        if (!leads.length) { said.value = ''; return; }
+        said.value = leads.map(p => p.name).join(' and ') + (leads.length > 1 ? ' tie for the lead at ' : ' leads with ') + cum(leads[0], n) + ', thru hole ' + t + '.';
+      }, 1500);
+    });
+    function undo(){
+      const s = toast.value && toast.value.undo;
+      if (s) Object.assign(g, s);
+      toast.value = null;
+    }
+    function addPlayer(){
+      const name = newName.value.trim() || 'Player ' + (g.players.length + 1);
+      if (taken(name)){ addErr.value = dupeMsg(name); return; }
+      addErr.value = '';
+      g.players.push({ id: uid(), name, s: blank() });
+      newName.value = '';
+    }
+    function removePlayer(p){
+      const s = snap();
+      g.players.splice(g.players.indexOf(p), 1);
+      show('Removed ' + p.name, s);
+    }
+    function newGame(){
+      menu.value = false;
+      const s = snap();
+      g.players.forEach(p => p.s = blank());
+      g.sample = false;
+      show('Scores cleared, players kept', s);
+    }
+    function clearAll(){
+      menu.value = false;
+      const s = snap();
+      g.players = [];
+      g.sample = false;
+      show('Everything cleared', s);
+    }
+    function setHoles(n){ g.holes = n; }
+    async function copy(){
+      const n = g.holes, t = thruOf(g), r = ranks(g.players, n);
+      const lines = g.players.filter(p => r[p.id]).sort((a, b) => cum(a, n) - cum(b, n))
+        .map(p => r[p.id] + '. ' + p.name + ' — ' + cum(p, n));
+      const cps = [];
+      for (let c = 3; c <= Math.min(t, n); c += 3)
+        cps.push('Thru ' + c + ': ' + g.players.filter(p => has(p, c)).map(p => p.name + ' ' + cum(p, c)).join(', '));
+      const text = 'Tee & Tally — ' + (t >= n ? 'Final' : 'Thru ' + t) + '\n' + lines.join('\n') + (cps.length ? '\n\n' + cps.join('\n') : '') + '\n\n#TeeAndTally';
+      try { await navigator.clipboard.writeText(text); show('Results copied'); }
+      catch(e){ show("Couldn't copy on this device"); }
+    }
+    watch(wide, refit);
+    return { g, wide, podium, menu, menuFocusAdd, menuBtn, addErr, ren, renVal, renErr, startRename, saveRename, openMenu, finish, SUITS, anyScores, said, hold, resume, newName, toast, undo, addPlayer, removePlayer, newGame, clearAll, setHoles, copy };
+  }
+});
+app.component('standings', Standings);
+app.component('score-grid', ScoreGrid);
+app.component('podium', Podium);
+app.component('drawer', Drawer);
+app.mount('#app');
+}
+</script>
+</body>
+</html>

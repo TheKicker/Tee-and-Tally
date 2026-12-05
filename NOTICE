@@ -1,0 +1,23 @@
+Tee & Tally
+Copyright 2026 TheKicker
+
+Golf card game scorecard
+https://tee-and-tally.netlify.app
+https://github.com/TheKicker/Tee-and-Tally
+
+This product includes software developed by TheKicker (Tee & Tally).
+
+If you use, modify or redistribute this project, in whole or in part,
+for personal or commercial use, you must keep this NOTICE file and
+credit "Tee & Tally by TheKicker" with a link to
+https://github.com/TheKicker/Tee-and-Tally, as required by Section 4(d)
+of the Apache License, Version 2.0.
+
+"Tee & Tally", the Tee & Tally wordmark and the #TeeAndTally hashtag are
+not licensed under the Apache License. Per Section 6, permission is not
+granted to use them to name or promote your own product or fork.
+
+Third-party libraries and fonts (loaded from public CDNs, not bundled):
+- Vue.js 3, MIT License, https://vuejs.org
+- Yellowtail, DM Serif Display and Inter fonts, SIL Open Font License 1.1,
+  via Google Fonts

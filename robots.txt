@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tee-and-tally.netlify.app/sitemap.xml
